@@ -38,7 +38,7 @@ trait HasStatus {
         }
 
         $this->status()->updateOrCreate(
-            ['model_id' => $this->id,'model_type' => self::class],
+            ['model_id' => $this->id,'model_type' => $this->getMorphClass()],
             ['state_id' => $transition->toState->id]
         );
         
