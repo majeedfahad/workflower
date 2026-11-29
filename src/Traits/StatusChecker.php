@@ -45,7 +45,7 @@ trait StatusChecker
         $workflowState = static::workflow()->states()->where("name", $status)->firstOrFail();
 
         $this->status()->updateOrCreate(
-            ['model_id' => $this->id,'model_type' => self::class],
+            ['model_id' => $this->id,'model_type' => $this->getMorphClass()],
             ['state_id' => $workflowState->id]
         );
         return $this->refresh();
